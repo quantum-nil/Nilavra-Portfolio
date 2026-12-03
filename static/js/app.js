@@ -37,6 +37,8 @@ const els = {
   contactForm: document.getElementById("contact-form"),
   contactStatus: document.getElementById("contact-status"),
   printResumeBtn: document.getElementById("print-resume-btn"),
+  musicToggleBtn: document.getElementById("music-toggle-btn"),
+  bgMusic: document.getElementById("bg-music"),
   footerYear: document.getElementById("footer-year"),
   dialog: document.getElementById("project-dialog"),
   dialogCategory: document.getElementById("dialog-category"),
@@ -576,12 +578,157 @@ function renderAll() {
   window.dispatchEvent(new CustomEvent("portfolio:rendered"));
 }
 
+function setupBackgroundMusic() {
+  const audio = els.bgMusic;
+  const btn = els.musicToggleBtn;
+  if (!audio || !btn) return;
+
+  audio.volume = 0.5;
+  let userPaused = false;
+
+  const updateBtn = () => {
+    const activelyAudible = !audio.paused && !audio.muted && !audio.ended;
+    if (activelyAudible) {
+      btn.textContent = "♪ Pause";
+    } else if (!audio.paused && audio.muted && !userPaused) {
+      btn.textContent = "♪ Tap for Sound";
+    } else {
+      btn.textContent = "♪ Play";
+    }
+    btn.setAttribute("aria-pressed", String(activelyAudible));
+  };
+
+  const tryUnmutedPlay = async () => {
+    if (userPaused) return false;
+    audio.muted = false;
+    try {
+      await audio.play();
+      updateBtn();
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const startAutoplay = async () => {
+    const ok = await tryUnmutedPlay();
+    if (ok) return;
+
+    // Browser blocked unmuted autoplay on initial load:
+    // Start playing muted immediately so the track is already running,
+    // then unmute automatically on the very first user gesture.
+    audio.muted = true;
+    try {
+      await audio.play();
+    } catch {
+      // Ignore if even muted play is deferred
+    }
+    updateBtn();
+  };
+
+  audio.addEventListener("play", updateBtn);
+  audio.addEventListener("pause", updateBtn);
+  audio.addEventListener("volumechange", updateBtn);
+
+  startAutoplay();
+
+  const unlockSound = async () => {
+    if (userPaused) return;
+    audio.muted = false;
+    if (audio.paused) {
+      await tryUnmutedPlay();
+    } else {
+      updateBtn();
+    }
+    if (!audio.paused && !audio.muted) {
+      window.removeEventListener("pointerdown", unlockSound);
+      window.removeEventListener("click", unlockSound);
+      window.removeEventListener("touchstart", unlockSound);
+      window.removeEventListener("keydown", unlockSound);
+    }
+  };
+
+  window.addEventListener("pointerdown", unlockSound, { passive: true });
+  window.addEventListener("click", unlockSound, { passive: true });
+  window.addEventListener("touchstart", unlockSound, { passive: true });
+  window.addEventListener("keydown", unlockSound, { passive: true });
+
+  btn.addEventListener("click", async (event) => {
+    event.stopPropagation();
+    if (!audio.paused && !audio.muted) {
+      userPaused = true;
+      audio.pause();
+    } else {
+      userPaused = false;
+      audio.muted = false;
+      await tryUnmutedPlay();
+    }
+    updateBtn();
+  });
+}
+
+const ROUTE_TO_PAGE = {
+  "/": "home",
+  "/about": "home",
+  "/skills": "skills",
+  "/github": "github",
+  "/hackathons": "hackathons",
+  "/certificates": "certificates",
+  "/linkedin": "linkedin",
+  "/youtube": "youtube",
+};
+
+function applyRoute(pathname, push = false) {
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  const activePage = ROUTE_TO_PAGE[normalized] || "home";
+
+  if (push && window.location.pathname !== normalized) {
+    window.history.pushState({ path: normalized }, "", normalized);
+  }
+
+  for (const sec of document.querySelectorAll("[data-pages]")) {
+    const pages = (sec.dataset.pages || "").split(/\s+/);
+    const show = pages.includes("all") || pages.includes(activePage);
+    sec.hidden = !show;
+    if (show) {
+      sec.classList.add("is-visible");
+    }
+  }
+
+  for (const link of document.querySelectorAll(".nav-links a[data-route]")) {
+    const route = link.dataset.route || "/";
+    const targetPage = ROUTE_TO_PAGE[route] || "home";
+    link.classList.toggle("is-current", targetPage === activePage);
+  }
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+  window.dispatchEvent(new CustomEvent("portfolio:rendered"));
+}
+
+function setupRouter() {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-route]");
+    if (!link) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    applyRoute(link.dataset.route || "/", true);
+  });
+
+  window.addEventListener("popstate", () => {
+    applyRoute(window.location.pathname, false);
+  });
+
+  applyRoute(window.location.pathname, false);
+}
+
 async function init() {
   els.footerYear.textContent = String(new Date().getFullYear());
+  setupRouter();
   setupFilters();
   setupEditorForm();
   setupContactForm();
   setupDialogLightDismissFallback();
+  setupBackgroundMusic();
   els.printResumeBtn.addEventListener("click", () => window.print());
 
   const [portfolioRes, githubRes] = await Promise.allSettled([

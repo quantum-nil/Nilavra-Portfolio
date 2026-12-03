@@ -13,28 +13,30 @@
   <div class="ambient-bg" aria-hidden="true">
     <div class="orb orb-cyan"></div>
     <div class="orb orb-violet"></div>
-    <div class="grid-overlay"></div>
   </div>
 
   <header class="site-header">
     <nav class="nav-shell" aria-label="Primary Navigation">
-      <a href="#top" class="brand">
+      <a href="/" data-route="/" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-text">NILAVRA<span class="brand-accent">.NAG</span></span>
       </a>
 
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">GitHub</a></li>
-        <li><a href="#hackathons">Hackathons</a></li>
-        <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#linkedin">LinkedIn</a></li>
-        <li><a href="#creator">YouTube</a></li>
+        <li><a href="/" data-route="/">About</a></li>
+        <li><a href="/skills" data-route="/skills">Skills</a></li>
+        <li><a href="/github" data-route="/github">GitHub</a></li>
+        <li><a href="/hackathons" data-route="/hackathons">Hackathons</a></li>
+        <li><a href="/certificates" data-route="/certificates">Certificates</a></li>
+        <li><a href="/linkedin" data-route="/linkedin">LinkedIn</a></li>
+        <li><a href="/youtube" data-route="/youtube">YouTube</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
+        <button type="button" id="music-toggle-btn" class="btn btn-ghost music-btn" title="Toggle Background Music" aria-pressed="false">
+          ♪ Play Music
+        </button>
         <button type="button" id="print-resume-btn" class="btn btn-ghost" title="Print or Save as PDF">
           Save PDF
         </button>
@@ -45,7 +47,7 @@
 
   <main id="top" class="container">
     <!-- HERO / DIGITAL RESUME HEADER -->
-    <section class="hero section-card" aria-labelledby="hero-name">
+    <section id="hero-section" class="hero section-card" data-pages="home" aria-labelledby="hero-name">
       <div class="hero-content">
         <div class="status-pill">
           <span class="pulse-dot" aria-hidden="true"></span>
@@ -68,7 +70,7 @@
         </div>
 
         <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="/github" data-route="/github" class="btn btn-primary">Explore Projects</a>
           <a id="cta-email" href="mailto:nagnilavra@gmail.com" class="btn btn-outline">nagnilavra@gmail.com</a>
           <a id="cta-github" href="https://github.com/quantum-nil" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
           <a id="cta-linkedin" href="https://www.linkedin.com/in/nilavra-nag-99165b378/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
@@ -94,7 +96,7 @@
     </section>
 
     <!-- ABOUT / PERSONAL STORY -->
-    <section id="about" class="section-block" aria-labelledby="about-heading">
+    <section id="about" class="section-block" data-pages="home" aria-labelledby="about-heading">
       <div class="section-card about-card">
         <div class="about-text">
           <div class="section-head">
@@ -165,7 +167,7 @@
     </section>
 
     <!-- SKILLS MATRIX -->
-    <section id="skills" class="section-block" aria-labelledby="skills-heading">
+    <section id="skills" class="section-block" data-pages="skills" aria-labelledby="skills-heading">
       <div class="section-head">
         <p class="eyebrow">02 / CAPABILITIES</p>
         <h2 id="skills-heading">Technical Stack &amp; Core Strengths</h2>
@@ -179,7 +181,7 @@
     </section>
 
     <!-- GITHUB FEATURED PROJECTS -->
-    <section id="projects" class="section-block" aria-labelledby="projects-heading">
+    <section id="projects" class="section-block" data-pages="github" aria-labelledby="projects-heading">
       <div class="section-head projects-head">
         <div>
           <p class="eyebrow">03 / GITHUB &amp; ENGINEERING</p>
@@ -206,7 +208,7 @@
     </section>
 
     <!-- HACKATHONS & COMPETITIONS -->
-    <section id="hackathons" class="section-block" aria-labelledby="hackathons-heading">
+    <section id="hackathons" class="section-block" data-pages="hackathons" aria-labelledby="hackathons-heading">
       <div class="section-head projects-head">
         <div>
           <p class="eyebrow">04 / HACKATHONS</p>
@@ -224,7 +226,7 @@
     </section>
 
     <!-- CERTIFICATES & LICENSES -->
-    <section id="certificates" class="section-block" aria-labelledby="certificates-heading">
+    <section id="certificates" class="section-block" data-pages="certificates" aria-labelledby="certificates-heading">
       <div class="section-head projects-head">
         <div>
           <p class="eyebrow">04 / CREDENTIALS</p>
@@ -242,7 +244,7 @@
     </section>
 
     <!-- LINKEDIN POSTS & HIGHLIGHTS -->
-    <section id="linkedin" class="section-block" aria-labelledby="linkedin-heading">
+    <section id="linkedin" class="section-block" data-pages="linkedin" aria-labelledby="linkedin-heading">
       <div class="section-head projects-head">
         <div>
           <p class="eyebrow">05 / LINKEDIN ACTIVITY</p>
@@ -263,7 +265,7 @@
     </section>
 
     <!-- YOUTUBE CREATOR SPOTLIGHT -->
-    <section id="creator" class="section-block" aria-labelledby="creator-heading">
+    <section id="creator" class="section-block" data-pages="youtube" aria-labelledby="creator-heading">
       <div class="creator-card section-card">
         <div class="creator-info">
           <p class="eyebrow">06 / YOUTUBE &amp; CREATIVE MEDIA</p>
@@ -296,7 +298,7 @@
     </section>
 
     <!-- EDUCATION & EXPERIENCE TIMELINE -->
-    <section id="timeline" class="section-block" aria-labelledby="timeline-heading">
+    <section id="timeline" class="section-block" data-pages="skills" aria-labelledby="timeline-heading">
       <div class="section-head">
         <p class="eyebrow">07 / JOURNEY</p>
         <h2 id="timeline-heading">Education &amp; Builder Timeline</h2>
@@ -307,7 +309,7 @@
     </section>
 
     <!-- CONTACT & SOCIAL HUB -->
-    <section id="contact" class="section-block" aria-labelledby="contact-heading">
+    <section id="contact" class="section-block" data-pages="all" aria-labelledby="contact-heading">
       <div class="section-head">
         <p class="eyebrow">08 / CONNECT</p>
         <h2 id="contact-heading">Let’s Build Something Remarkable</h2>
@@ -424,6 +426,8 @@
       </form>
     </div>
   </dialog>
+
+  <audio id="bg-music" src="/assets/theme.mp4" autoplay loop preload="auto"></audio>
 
   <script src="/js/app.js" defer></script>
   <script src="/js/motion3d.js" defer></script>

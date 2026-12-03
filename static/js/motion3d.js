@@ -1,8 +1,8 @@
 /**
- * Phase 2: Always-On Pure Vanilla JS 3D Motion Graphics & Scroll-Driven 3D Effects
- * - Real-time 3D perspective starfield + rotating icosahedron wireframe core
- * - Scroll-driven 3D camera flythrough, progress bar, and section reveals
- * - Interactive 3D holographic card tilt + cursor specular glare
+ * Phase 2: Semi-Solid Hyper Liquid Glass Ball + 10,000 Shedding Nano-Particles
+ * - Perfectly round semi-solid translucent Rose & Cream liquid-glass sphere at the top
+ * - Slow, graceful scroll-driven explosion of 10,000 nano-particles as you scroll down
+ * - Smoothly re-condenses into the intact semi-solid liquid-glass ball when scrolling up
  */
 
 (() => {
@@ -19,39 +19,73 @@
   let targetPointerX = 0;
   let targetPointerY = 0;
   let scrollProgress = 0;
-  let lastScrollY = window.scrollY;
-  let scrollVelocity = 0;
+  let smoothScroll = 0;
 
-  // 3D Particle Field
-  const PARTICLE_COUNT = 85;
-  const DEPTH = 900;
-  const particles = Array.from({ length: PARTICLE_COUNT }, (_, idx) => ({
-    x: (Math.random() - 0.5) * 1600,
-    y: (Math.random() - 0.5) * 1100,
-    z: Math.random() * DEPTH + 80,
-    size: Math.random() * 2 + 1.1,
-    hue: idx % 3 === 0 ? "203, 112, 135" : idx % 3 === 1 ? "255, 214, 220" : "255, 241, 228",
-  }));
+  // =========================================================================
+  // 10,000 NANO-PARTICLES SHEDDING FROM A SEMI-SOLID LIQUID GLASS BALL
+  // =========================================================================
+  const NANO_COUNT = 10000;
+  const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+  const PALETTE = [
+    [255, 241, 228], // #FFF1E4 Warm Cream
+    [255, 214, 220], // #FFD6DC Blush Pink
+    [237, 190, 202], // #EDBECA Soft Rose
+    [203, 112, 135], // #CB7087 Deep Rose
+  ];
 
-  // 3D Icosahedron Geometry (12 vertices, 30 edges)
-  const phi = (1 + Math.sqrt(5)) / 2;
-  const rawVerts = [
-    [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
-    [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
-    [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1],
-  ];
-  const icoVerts = rawVerts.map(([x, y, z]) => {
-    const len = Math.hypot(x, y, z);
-    return { x: x / len, y: y / len, z: z / len };
-  });
-  const icoEdges = [
-    [0, 11], [0, 5], [0, 1], [0, 7], [0, 10],
-    [1, 5], [5, 11], [11, 10], [10, 7], [7, 1],
-    [3, 9], [3, 4], [3, 2], [3, 6], [3, 8],
-    [4, 9], [9, 8], [8, 6], [6, 2], [2, 4],
-    [1, 9], [5, 4], [11, 2], [10, 6], [7, 8],
-    [1, 8], [5, 9], [11, 4], [10, 2], [7, 6],
-  ];
+  const ALPHA_BUCKETS = 10;
+  const COLOR_LUT = [];
+  for (let c = 0; c < PALETTE.length; c += 1) {
+    const [r, g, b] = PALETTE[c];
+    for (let a = 0; a < ALPHA_BUCKETS; a += 1) {
+      const alpha = ((a + 1) / ALPHA_BUCKETS) * 0.82;
+      COLOR_LUT.push(`rgba(${r},${g},${b},${alpha.toFixed(2)})`);
+    }
+  }
+
+  const pNx = new Float32Array(NANO_COUNT);
+  const pNy = new Float32Array(NANO_COUNT);
+  const pNz = new Float32Array(NANO_COUNT);
+  const pTheta = new Float32Array(NANO_COUNT);
+  const pPhi = new Float32Array(NANO_COUNT);
+  const pEx = new Float32Array(NANO_COUNT);
+  const pEy = new Float32Array(NANO_COUNT);
+  const pEz = new Float32Array(NANO_COUNT);
+  const pSwirl = new Float32Array(NANO_COUNT);
+  const pDelay = new Float32Array(NANO_COUNT);
+  const pSize = new Float32Array(NANO_COUNT);
+  const pColor = new Uint8Array(NANO_COUNT);
+
+  for (let i = 0; i < NANO_COUNT; i += 1) {
+    const y = 1 - (i / (NANO_COUNT - 1)) * 2;
+    const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = GOLDEN_ANGLE * i;
+    const nx = Math.cos(theta) * radiusAtY;
+    const nz = Math.sin(theta) * radiusAtY;
+    const ny = y;
+
+    const s1 = Math.sin(i * 12.9898) * 43758.5453;
+    const r1 = s1 - Math.floor(s1);
+    const s2 = Math.sin(i * 78.233) * 24634.6345;
+    const r2 = s2 - Math.floor(s2);
+    const s3 = Math.sin(i * 39.425) * 19283.4123;
+    const r3 = s3 - Math.floor(s3);
+
+    pNx[i] = nx;
+    pNy[i] = ny;
+    pNz[i] = nz;
+    pTheta[i] = theta;
+    pPhi[i] = Math.acos(Math.max(-1, Math.min(1, ny)));
+
+    pEx[i] = nx * (1.1 + r1 * 1.8) + (r2 - 0.5) * 1.1;
+    pEy[i] = ny * (1.1 + r2 * 1.8) + (r3 - 0.5) * 1.1;
+    pEz[i] = nz * (1.1 + r3 * 1.8) + (r1 - 0.5) * 1.0;
+
+    pSwirl[i] = (r1 - 0.5) * 3.2;
+    pDelay[i] = r2 * 0.35;
+    pSize[i] = 0.65 + r3 * 0.9;
+    pColor[i] = i % 5 === 0 ? 0 : i % 3 === 0 ? 1 : i % 2 === 0 ? 2 : 3;
+  }
 
   function resize() {
     width = window.innerWidth;
@@ -62,16 +96,71 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function rotatePoint(p, rx, ry, rz) {
-    const y1 = p.y * Math.cos(rx) - p.z * Math.sin(rx);
-    const z1 = p.y * Math.sin(rx) + p.z * Math.cos(rx);
-    const x1 = p.x;
-    const x2 = x1 * Math.cos(ry) + z1 * Math.sin(ry);
-    const z2 = -x1 * Math.sin(ry) + z1 * Math.cos(ry);
-    const y2 = y1;
-    const x3 = x2 * Math.cos(rz) - y2 * Math.sin(rz);
-    const y3 = x2 * Math.sin(rz) + y2 * Math.cos(rz);
-    return { x: x3, y: y3, z: z2 };
+  function drawSemiSolidGlassOrb(cx, cy, radius, intactFactor, t) {
+    if (intactFactor <= 0.01) return;
+
+    const orbR = radius * (0.62 + 0.38 * intactFactor);
+
+    ctx.save();
+    ctx.globalAlpha = intactFactor;
+
+    // 1. Outer soft rose-cream halo
+    const outerGlow = ctx.createRadialGradient(cx, cy, orbR * 0.5, cx, cy, orbR * 1.55);
+    outerGlow.addColorStop(0, "rgba(203, 112, 135, 0.22)");
+    outerGlow.addColorStop(0.55, "rgba(255, 214, 220, 0.08)");
+    outerGlow.addColorStop(1, "rgba(13, 7, 10, 0)");
+    ctx.fillStyle = outerGlow;
+    ctx.beginPath();
+    ctx.arc(cx, cy, orbR * 1.55, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Semi-solid liquid glass body (round translucent sphere with internal refraction)
+    const bodyGrad = ctx.createRadialGradient(
+      cx - orbR * 0.32,
+      cy - orbR * 0.32,
+      orbR * 0.08,
+      cx + orbR * 0.12,
+      cy + orbR * 0.14,
+      orbR * 1.02
+    );
+    bodyGrad.addColorStop(0, "rgba(255, 241, 228, 0.42)");
+    bodyGrad.addColorStop(0.28, "rgba(255, 214, 220, 0.24)");
+    bodyGrad.addColorStop(0.68, "rgba(203, 112, 135, 0.20)");
+    bodyGrad.addColorStop(0.92, "rgba(237, 190, 202, 0.28)");
+    bodyGrad.addColorStop(1, "rgba(255, 241, 228, 0.06)");
+
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, orbR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 3. Delicate rotating inner liquid caustic sheen
+    const sheenAngle = t * 0.45;
+    const sx = cx + Math.cos(sheenAngle) * orbR * 0.22;
+    const sy = cy + Math.sin(sheenAngle) * orbR * 0.22;
+    const caustic = ctx.createRadialGradient(sx, sy, orbR * 0.05, cx, cy, orbR * 0.85);
+    caustic.addColorStop(0, "rgba(255, 241, 228, 0.22)");
+    caustic.addColorStop(0.5, "rgba(237, 190, 202, 0.06)");
+    caustic.addColorStop(1, "rgba(203, 112, 135, 0)");
+    ctx.fillStyle = caustic;
+    ctx.beginPath();
+    ctx.arc(cx, cy, orbR * 0.96, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. Crisp liquid-glass rim & top-left specular arc
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = "rgba(255, 214, 220, 0.34)";
+    ctx.beginPath();
+    ctx.arc(cx, cy, orbR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = "rgba(255, 241, 228, 0.55)";
+    ctx.beginPath();
+    ctx.arc(cx, cy, orbR * 0.88, Math.PI * 1.12, Math.PI * 1.58);
+    ctx.stroke();
+
+    ctx.restore();
   }
 
   function renderFrame(timeMs) {
@@ -80,90 +169,100 @@
 
     pointerX += (targetPointerX - pointerX) * 0.06;
     pointerY += (targetPointerY - pointerY) * 0.06;
-    scrollVelocity *= 0.9;
+    // Slower, smoother scroll damping for a gentler explosion speed
+    smoothScroll += (scrollProgress - smoothScroll) * 0.06;
 
-    const fov = 560;
-    const cx = width * 0.5 + pointerX * 28;
-    const cy = height * 0.45 + pointerY * 22;
+    const baseRadius = Math.min(width, height) * 0.19;
+    const fov = 980; // longer focal length keeps the sphere perfectly round
 
-    const projected = [];
-    const flySpeed = 0.45 + Math.abs(scrollVelocity) * 0.14;
+    const topY = height * 0.18;
+    const bottomY = height * 0.84;
+    const cx = width * 0.5 + pointerX * 22;
+    const cy = topY + (bottomY - topY) * smoothScroll + pointerY * 14;
 
-    for (const p of particles) {
-      p.z -= flySpeed;
-      if (p.z <= 20) {
-        p.z = DEPTH;
-        p.x = (Math.random() - 0.5) * 1600;
-        p.y = (Math.random() - 0.5) * 1100;
+    const intactFactor = Math.max(0, 1 - Math.pow(smoothScroll, 0.85) * 1.05);
+
+    // Draw the semi-solid liquid-glass sphere first
+    drawSemiSolidGlassOrb(cx, cy, baseRadius, intactFactor, t);
+
+    const rotY = t * 0.3 + pointerX * 0.35 + smoothScroll * 1.4;
+    const rotX = t * 0.16 + pointerY * 0.25 + smoothScroll * 0.7;
+    const cosY = Math.cos(rotY);
+    const sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX);
+    const sinX = Math.sin(rotX);
+
+    // Decreased explosion spread speed & distance for a slower, graceful eruption
+    const spreadScale = Math.min(width, height) * 0.46;
+    const rippleAmp = 0.018 + smoothScroll * 0.14;
+
+    let lastStyle = "";
+
+    for (let i = 0; i < NANO_COUNT; i += 1) {
+      const nx = pNx[i];
+      const ny = pNy[i];
+      const nz = pNz[i];
+      const theta = pTheta[i];
+      const phi = pPhi[i];
+
+      // Subtle surface shimmer on the round orb; expands smoothly on scroll
+      const wave =
+        Math.sin(theta * 4 + t * 1.4) * Math.sin(phi * 3 - t * 1.1) * rippleAmp;
+      const rLiquid = baseRadius * (1 + wave);
+
+      const delay = pDelay[i];
+      const localP = Math.max(0, Math.min(1, (smoothScroll - delay) / (1 - delay)));
+      // Ease-in-out power curve slows down the initial burst
+      const explode = Math.pow(localP * localP * (3 - 2 * localP), 1.35);
+
+      const sx0 = nx * rLiquid;
+      const sy0 = ny * rLiquid;
+      const sz0 = nz * rLiquid;
+
+      const swirlAngle = explode * pSwirl[i];
+      const cs = Math.cos(swirlAngle);
+      const sn = Math.sin(swirlAngle);
+      const ex = pEx[i];
+      const ez = pEz[i];
+      const exSwirl = ex * cs - ez * sn;
+      const ezSwirl = ex * sn + ez * cs;
+
+      const px = sx0 + exSwirl * explode * spreadScale;
+      const py = sy0 + pEy[i] * explode * spreadScale;
+      const pz = sz0 + ezSwirl * explode * spreadScale;
+
+      const x1 = px * cosY + pz * sinY;
+      const z1 = -px * sinY + pz * cosY;
+      const y2 = py * cosX - z1 * sinX;
+      const z2 = py * sinX + z1 * cosX;
+
+      const zCam = z2 + 860;
+      if (zCam < 40) continue;
+
+      const scale = fov / (fov + zCam);
+      const screenX = cx + x1 * scale;
+      const screenY = cy + y2 * scale;
+
+      if (screenX < -6 || screenX > width + 6 || screenY < -6 || screenY > height + 6) {
+        continue;
       }
 
-      const scale = fov / (fov + p.z);
-      const sx = cx + p.x * scale;
-      const sy = cy + p.y * scale;
-      const alpha = Math.max(0.08, Math.min(0.85, (1 - p.z / DEPTH) * 0.85));
+      // When intact at top, particles form a delicate shimmering surface skin;
+      // as you scroll down, they brighten and erupt outward from the semi-solid orb.
+      const depthNorm = Math.max(0, Math.min(1, (860 - z2) / 600));
+      const surfaceSkin = intactFactor * 0.24;
+      const burstGlow = explode * 0.52;
+      const alphaNorm = Math.max(0.04, Math.min(0.92, (0.08 + depthNorm * 0.34 + surfaceSkin + burstGlow) * (1 - explode * 0.25)));
+      const bucket = Math.min(ALPHA_BUCKETS - 1, Math.floor(alphaNorm * ALPHA_BUCKETS));
+      const style = COLOR_LUT[pColor[i] * ALPHA_BUCKETS + bucket];
 
-      projected.push({ sx, sy, scale, alpha, p });
-      ctx.beginPath();
-      ctx.arc(sx, sy, p.size * scale * 1.15, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${p.hue}, ${alpha})`;
-      ctx.fill();
-    }
-
-    ctx.lineWidth = 0.7;
-    for (let i = 0; i < projected.length; i += 1) {
-      const a = projected[i];
-      for (let j = i + 1; j < projected.length; j += 1) {
-        const b = projected[j];
-        const dx = a.sx - b.sx;
-        const dy = a.sy - b.sy;
-        const distSq = dx * dx + dy * dy;
-        if (distSq < 15000) {
-          const lineAlpha = (1 - distSq / 15000) * 0.15 * Math.min(a.alpha, b.alpha);
-          ctx.strokeStyle = `rgba(237, 190, 202, ${lineAlpha})`;
-          ctx.beginPath();
-          ctx.moveTo(a.sx, a.sy);
-          ctx.lineTo(b.sx, b.sy);
-          ctx.stroke();
-        }
+      if (style !== lastStyle) {
+        ctx.fillStyle = style;
+        lastStyle = style;
       }
-    }
 
-    const coreRadius = Math.min(width, height) * 0.23;
-    const coreCenterX = width * 0.78 + pointerX * -35;
-    const coreCenterY = height * 0.34 + pointerY * -25 - scrollProgress * 90;
-    const rx = t * 0.22 + scrollProgress * 2.4 + pointerY * 0.45;
-    const ry = t * 0.31 + scrollProgress * 3.1 + pointerX * 0.55;
-    const rz = t * 0.14;
-
-    const coreProjected = icoVerts.map((v) => {
-      const r = rotatePoint(v, rx, ry, rz);
-      const zOffset = r.z * coreRadius + 460;
-      const scale = fov / (fov + zOffset);
-      return {
-        x: coreCenterX + r.x * coreRadius * scale * 1.55,
-        y: coreCenterY + r.y * coreRadius * scale * 1.55,
-        depth: r.z,
-      };
-    });
-
-    ctx.lineWidth = 1.1;
-    for (const [i, j] of icoEdges) {
-      const a = coreProjected[i];
-      const b = coreProjected[j];
-      const depthAlpha = 0.1 + ((a.depth + b.depth + 2) / 4) * 0.25;
-      ctx.strokeStyle = `rgba(203, 112, 135, ${depthAlpha.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.stroke();
-    }
-
-    for (const pt of coreProjected) {
-      const nodeAlpha = 0.2 + ((pt.depth + 1) / 2) * 0.55;
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, 2.4, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 241, 228, ${nodeAlpha.toFixed(3)})`;
-      ctx.fill();
+      const dotSize = Math.max(0.8, pSize[i] * scale * (0.9 + explode * 0.45));
+      ctx.fillRect(screenX, screenY, dotSize, dotSize);
     }
   }
 
@@ -175,10 +274,7 @@
   function updateScrollProgress() {
     const doc = document.documentElement;
     const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const currentY = window.scrollY;
-    scrollVelocity = Math.max(-35, Math.min(35, currentY - lastScrollY));
-    lastScrollY = currentY;
-    scrollProgress = Math.max(0, Math.min(1, currentY / maxScroll));
+    scrollProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
     doc.style.setProperty("--scroll-progress", scrollProgress.toFixed(4));
   }
 
@@ -285,7 +381,7 @@
   }
 
   function updateCarousels() {
-    const stickyTopPx = 88; // matches top: 5.5rem
+    const stickyTopPx = 88;
     const scrollY = window.scrollY;
 
     for (const c of carousels) {

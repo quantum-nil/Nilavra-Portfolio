@@ -148,7 +148,18 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _serve_static(self, rel_path: str) -> None:
-        if rel_path in ("", "/"):
+        spa_routes = {
+            "",
+            "/",
+            "/about",
+            "/skills",
+            "/github",
+            "/hackathons",
+            "/certificates",
+            "/linkedin",
+            "/youtube",
+        }
+        if rel_path in spa_routes:
             rel_path = "index.html"
         else:
             rel_path = rel_path.lstrip("/")
