@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nilavra Nag — 3D Digital Resume &amp; Portfolio</title>
+  <meta name="description" content="Digital resume and portfolio of Nilavra Nag (@quantum-nil) — B.Tech CSE Core (2025–2029) at Adamas University, Full-Stack &amp; AI Systems Builder, and Creator of Genz Cartoon." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="bg-3d-canvas" class="bg-3d-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary Navigation">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">NILAVRA<span class="brand-accent">.NAG</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">GitHub</a></li>
+        <li><a href="#hackathons">Hackathons</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#linkedin">LinkedIn</a></li>
+        <li><a href="#creator">YouTube</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="print-resume-btn" class="btn btn-ghost" title="Print or Save as PDF">
+          Save PDF
+        </button>
+        <a href="mailto:nagnilavra@gmail.com" id="nav-email-btn" class="btn btn-primary">Email Me</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO / DIGITAL RESUME HEADER -->
+    <section class="hero section-card" aria-labelledby="hero-name">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="availability-text">Open to Internships, Hackathons &amp; Collaborations</span>
+        </div>
+
+        <h1 id="hero-name" class="hero-title">Nilavra Nag</h1>
+        <p id="hero-headline" class="hero-headline">
+          B.Tech CSE Core (2025–2029) • Full-Stack &amp; AI Systems Builder • Science Storyteller
+        </p>
+        <p id="hero-subheadline" class="hero-subheadline">
+          Computer Science undergraduate at Adamas University building intelligent web platforms, cybersecurity analyzers, and automated workflows in Python, JavaScript, and TypeScript.
+        </p>
+
+        <div class="hero-meta">
+          <span class="meta-chip" id="affiliation-chip">Adamas University</span>
+          <span class="meta-chip" id="degree-chip">B.Tech, CSE Core (2025–2029)</span>
+          <span class="meta-chip" id="handle-chip">@quantum-nil</span>
+          <span class="meta-chip" id="github-live-chip">GitHub Synced</span>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a id="cta-email" href="mailto:nagnilavra@gmail.com" class="btn btn-outline">nagnilavra@gmail.com</a>
+          <a id="cta-github" href="https://github.com/quantum-nil" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+          <a id="cta-linkedin" href="https://www.linkedin.com/in/nilavra-nag-99165b378/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+          <a id="cta-youtube" href="https://youtube.com/@genzcartoon-nbr?si=Ga6FHF8YNIYZ0z1O" target="_blank" rel="noopener noreferrer" class="btn btn-outline">YouTube</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Profile Snapshot">
+        <div class="avatar-frame">
+          <img
+            id="profile-avatar"
+            src="https://avatars.githubusercontent.com/u/224355465?v=4"
+            alt="Nilavra Nag portrait"
+            width="160"
+            height="160"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="stats-grid" id="stats-grid">
+          <!-- Populated dynamically from /api/portfolio -->
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT / PERSONAL STORY -->
+    <section id="about" class="section-block" aria-labelledby="about-heading">
+      <div class="section-card about-card">
+        <div class="about-text">
+          <div class="section-head">
+            <p class="eyebrow">01 / PERSONAL STORY</p>
+            <h2 id="about-heading">About Me</h2>
+          </div>
+          <div id="about-bio" class="about-bio">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        <figure class="about-photo-card info-card">
+          <div class="about-photo-mesh" aria-hidden="true">
+            <svg class="about-circuit-svg" viewBox="0 0 440 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Radiating 45-degree PCB circuit traces -->
+              <g class="circuit-traces" stroke="rgba(237, 190, 202, 0.34)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M220 220 L145 145 L145 78 L95 28" />
+                <path d="M220 220 L295 145 L295 84 L345 34" />
+                <path d="M220 220 L130 220 L74 164 L22 164" />
+                <path d="M220 220 L310 220 L366 164 L418 164" />
+                <path d="M220 245 L132 245 L72 305 L24 305" />
+                <path d="M220 245 L308 245 L368 305 L416 305" />
+                <path d="M220 265 L155 330 L155 402 L105 452" />
+                <path d="M220 265 L285 330 L285 402 L335 452" />
+                <path d="M185 185 L185 102 L220 67 L220 18" />
+                <path d="M255 185 L255 112 L315 112 L355 72" />
+                <path d="M175 290 L110 355 L60 355 L28 387" />
+                <path d="M265 290 L330 355 L380 355 L412 387" />
+              </g>
+              <!-- Animated traveling signal pulses -->
+              <g class="circuit-pulses" stroke="#FFF1E4" stroke-width="1.8" stroke-linecap="round">
+                <path class="pulse-line" d="M220 220 L145 145 L145 78 L95 28" />
+                <path class="pulse-line delay-1" d="M220 220 L310 220 L366 164 L418 164" />
+                <path class="pulse-line delay-2" d="M220 265 L155 330 L155 402 L105 452" />
+                <path class="pulse-line delay-3" d="M220 245 L308 245 L368 305 L416 305" />
+              </g>
+              <!-- Circuit via nodes / solder pads -->
+              <g class="circuit-nodes" fill="#FFD6DC">
+                <circle cx="145" cy="78" r="3" />
+                <circle cx="95" cy="28" r="2.5" />
+                <circle cx="295" cy="84" r="3" />
+                <circle cx="345" cy="34" r="2.5" />
+                <circle cx="74" cy="164" r="3" />
+                <circle cx="366" cy="164" r="3" />
+                <circle cx="72" cy="305" r="3" />
+                <circle cx="368" cy="305" r="3" />
+                <circle cx="155" cy="402" r="3" />
+                <circle cx="285" cy="402" r="3" />
+                <circle cx="220" cy="67" r="3" />
+                <circle cx="315" cy="112" r="2.5" />
+                <circle cx="110" cy="355" r="2.5" />
+                <circle cx="330" cy="355" r="2.5" />
+              </g>
+            </svg>
+          </div>
+          <div class="about-photo-frame">
+            <img
+              src="/assets/nilavra-portrait.jpg"
+              alt="Nilavra Nag"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="about-photo-caption">
+            <strong>Nilavra Nag</strong>
+            <span>B.Tech CSE Core · Adamas University</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX -->
+    <section id="skills" class="section-block" aria-labelledby="skills-heading">
+      <div class="section-head">
+        <p class="eyebrow">02 / CAPABILITIES</p>
+        <h2 id="skills-heading">Technical Stack &amp; Core Strengths</h2>
+        <p class="section-desc">
+          Production-tested across AI assistants, cybersecurity intelligence engines, university portal integrations, and geospatial platforms.
+        </p>
+      </div>
+      <div class="skills-grid" id="skills-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- GITHUB FEATURED PROJECTS -->
+    <section id="projects" class="section-block" aria-labelledby="projects-heading">
+      <div class="section-head projects-head">
+        <div>
+          <p class="eyebrow">03 / GITHUB &amp; ENGINEERING</p>
+          <h2 id="projects-heading">Featured GitHub Projects</h2>
+          <p class="section-desc">
+            Inspect architecture, open live deployments, jump directly to GitHub, or add new repositories manually.
+          </p>
+        </div>
+        <div class="section-toolbar">
+          <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="All">All</button>
+            <button type="button" class="filter-btn" data-filter="AI &amp; Automation">AI &amp; Automation</button>
+            <button type="button" class="filter-btn" data-filter="Cybersecurity">Cybersecurity</button>
+            <button type="button" class="filter-btn" data-filter="Full-Stack">Full-Stack</button>
+            <button type="button" class="filter-btn" data-filter="Enterprise">Enterprise</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-add-section="projects">+ Add Repo</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- HACKATHONS & COMPETITIONS -->
+    <section id="hackathons" class="section-block" aria-labelledby="hackathons-heading">
+      <div class="section-head projects-head">
+        <div>
+          <p class="eyebrow">04 / HACKATHONS</p>
+          <h2 id="hackathons-heading">Hackathons &amp; Competitions</h2>
+          <p class="section-desc">
+            Rapid prototyping under pressure. Add new hackathon cards anytime—they automatically inherit the spatial glass theme.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-add-section="hackathons">+ Add Hackathon</button>
+      </div>
+
+      <div class="cards-grid" id="hackathons-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- CERTIFICATES & LICENSES -->
+    <section id="certificates" class="section-block" aria-labelledby="certificates-heading">
+      <div class="section-head projects-head">
+        <div>
+          <p class="eyebrow">04 / CREDENTIALS</p>
+          <h2 id="certificates-heading">Licenses &amp; Certifications</h2>
+          <p class="section-desc">
+            Verified industry certifications and hackathon honors. Add or update credentials anytime.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-add-section="certificates">+ Add Certificate</button>
+      </div>
+
+      <div class="cards-grid" id="certificates-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- LINKEDIN POSTS & HIGHLIGHTS -->
+    <section id="linkedin" class="section-block" aria-labelledby="linkedin-heading">
+      <div class="section-head projects-head">
+        <div>
+          <p class="eyebrow">05 / LINKEDIN ACTIVITY</p>
+          <h2 id="linkedin-heading">LinkedIn Posts &amp; Highlights</h2>
+          <p class="section-desc">
+            Updates, hackathon reflections, and milestones shared on LinkedIn—with direct links to each post.
+          </p>
+        </div>
+        <div class="section-toolbar">
+          <a href="https://www.linkedin.com/in/nilavra-nag-99165b378/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open LinkedIn Profile</a>
+          <button type="button" class="btn btn-primary btn-sm" data-add-section="linkedinPosts">+ Add Post</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="linkedin-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- YOUTUBE CREATOR SPOTLIGHT -->
+    <section id="creator" class="section-block" aria-labelledby="creator-heading">
+      <div class="creator-card section-card">
+        <div class="creator-info">
+          <p class="eyebrow">06 / YOUTUBE &amp; CREATIVE MEDIA</p>
+          <h2 id="creator-heading">Genz Cartoon <span class="mono-tag">@genzcartoon-nbr</span></h2>
+          <p id="creator-desc" class="section-desc">
+            Short-form visual storytelling exploring the mysteries of our universe, AI &amp; neural networks, human body trivia, and mind-bending 'What If' scenarios.
+          </p>
+          <ul class="topic-list" id="creator-topics">
+            <!-- Populated dynamically -->
+          </ul>
+          <div class="creator-actions">
+            <a id="creator-link" href="https://youtube.com/@genzcartoon-nbr?si=Ga6FHF8YNIYZ0z1O" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Open YouTube Channel
+            </a>
+            <button type="button" class="btn btn-outline" data-add-section="youtubeVideos">+ Add Video Card</button>
+          </div>
+        </div>
+        <div class="creator-visual" aria-hidden="true">
+          <div class="reel-preview">
+            <div class="reel-badge">SHORTS</div>
+            <div class="reel-title">Science • Space • AI</div>
+            <div class="reel-sub">Visualizing curiosity in 60 seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid youtube-videos-grid" id="youtube-videos-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- EDUCATION & EXPERIENCE TIMELINE -->
+    <section id="timeline" class="section-block" aria-labelledby="timeline-heading">
+      <div class="section-head">
+        <p class="eyebrow">07 / JOURNEY</p>
+        <h2 id="timeline-heading">Education &amp; Builder Timeline</h2>
+      </div>
+      <div class="timeline-list" id="timeline-list">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- CONTACT & SOCIAL HUB -->
+    <section id="contact" class="section-block" aria-labelledby="contact-heading">
+      <div class="section-head">
+        <p class="eyebrow">08 / CONNECT</p>
+        <h2 id="contact-heading">Let’s Build Something Remarkable</h2>
+        <p class="section-desc">
+          Reach out directly at <a href="mailto:nagnilavra@gmail.com" class="inline-link">nagnilavra@gmail.com</a> or send a message below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <form id="contact-form" class="section-card contact-form" novalidate>
+          <div class="form-row">
+            <label for="contact-name">Your Name</label>
+            <input id="contact-name" name="name" type="text" required minlength="2" placeholder="e.g. Alex Rivera" />
+          </div>
+          <div class="form-row">
+            <label for="contact-email">Email Address</label>
+            <input id="contact-email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-row">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" required minlength="5" placeholder="Tell me about your project, role, or idea..."></textarea>
+          </div>
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary" id="contact-submit">Send Message</button>
+            <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="social-cards">
+          <a href="mailto:nagnilavra@gmail.com" class="social-card section-card">
+            <span class="social-kicker">DIRECT EMAIL</span>
+            <strong>nagnilavra@gmail.com</strong>
+            <span class="social-sub">Open your mail client to reach out directly</span>
+          </a>
+          <a href="https://github.com/quantum-nil" target="_blank" rel="noopener noreferrer" class="social-card section-card">
+            <span class="social-kicker">CODE &amp; OPEN SOURCE</span>
+            <strong>GitHub / @quantum-nil</strong>
+            <span class="social-sub">Inspect repositories, architecture &amp; commits</span>
+          </a>
+          <a href="https://www.linkedin.com/in/nilavra-nag-99165b378/" target="_blank" rel="noopener noreferrer" class="social-card section-card">
+            <span class="social-kicker">PROFESSIONAL NETWORK</span>
+            <strong>LinkedIn / Nilavra Nag</strong>
+            <span class="social-sub">Connect for internships, roles &amp; collaborations</span>
+          </a>
+          <a href="https://youtube.com/@genzcartoon-nbr?si=Ga6FHF8YNIYZ0z1O" target="_blank" rel="noopener noreferrer" class="social-card section-card">
+            <span class="social-kicker">VISUAL STORYTELLING</span>
+            <strong>YouTube / Genz Cartoon</strong>
+            <span class="social-sub">Science, Space &amp; AI short-form videos</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footer-year"></span> Nilavra Nag (@quantum-nil). Built with Python, HTML, CSS &amp; Vanilla JS.</p>
+      <p class="footer-phase">CAPATAIN PRESENTS NIL'S PORTFOLIO</p>
+    </div>
+  </footer>
+
+  <!-- NATIVE PROJECT CASE-STUDY DIALOG -->
+  <dialog id="project-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-top">
+        <div>
+          <span id="dialog-category" class="badge">Category</span>
+          <h1 id="dialog-title" class="dialog-title">Project Name</h1>
+          <p id="dialog-tagline" class="dialog-tagline"></p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-ghost dialog-close" aria-label="Close project details" autofocus>✕</button>
+        </form>
+      </div>
+
+      <p id="dialog-summary" class="dialog-summary"></p>
+
+      <div class="dialog-section">
+        <h2>Key Engineering Highlights</h2>
+        <ul id="dialog-highlights" class="dialog-highlights"></ul>
+      </div>
+
+      <div class="dialog-section">
+        <h2>Tech Stack</h2>
+        <div id="dialog-stack" class="chip-row"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <a id="dialog-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live App</a>
+        <a id="dialog-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View GitHub Repo</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- REUSABLE CARD ADD / EDIT DIALOG -->
+  <dialog id="item-editor-dialog" closedby="any" aria-labelledby="editor-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-top">
+        <div>
+          <span id="editor-section-badge" class="badge">SECTION</span>
+          <h1 id="editor-dialog-title" class="dialog-title">Add / Edit Item</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-ghost dialog-close" aria-label="Close editor">✕</button>
+        </form>
+      </div>
+
+      <form id="item-editor-form" class="editor-form">
+        <div id="editor-fields" class="editor-fields"></div>
+        <div class="dialog-actions">
+          <button type="submit" class="btn btn-primary" id="editor-save-btn">Save to Portfolio</button>
+          <span id="editor-status" class="form-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/motion3d.js" defer></script>
+</body>
+</html>

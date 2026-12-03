@@ -1,0 +1,305 @@
+{
+  "profile": {
+    "name": "Nilavra Nag",
+    "handle": "quantum-nil",
+    "headline": "B.Tech CSE Core (2025–2029) • Full-Stack & AI Systems Builder • Science Storyteller",
+    "subheadline": "Computer Science undergraduate at Adamas University building intelligent web platforms, cybersecurity analyzers, and automated workflows in Python, JavaScript, and TypeScript.",
+    "bio": [
+      "I didn’t wait for a syllabus to tell me what I could build. My journey started with raw curiosity, late nights staring at glowing terminals, and the stubborn refusal to stop until a broken script finally came alive. Teaching myself Python, Generative AI, and full-stack engineering line by line, I fell in love with that exact moment when an idea stops living in your head and starts running in the real world.",
+      "Every project I’ve shipped was born from wanting to solve real friction—not just pass a test. Whether it’s engineering an AI inbox assistant at 2 AM, dissecting phishing threats, building tools for fellow students at Adamas University, or racing the clock at hackathons like AKI HACKS and ACM Grand Finales, I’ve learned to thrive in the chaos of turning blank screens into living, deployed products.",
+      "I’m a self-built developer still hungry for the next hard problem. I’m chasing teams, mentors, and bold projects where I can pour this same obsession into building software that actually matters—collaborating with sharp minds, learning relentlessly, and leaving every codebase better than I found it."
+    ],
+    "affiliation": "Adamas University",
+    "degree": "B.Tech, CSE Core (2025–2029)",
+    "location": "Kolkata, India",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/224355465?v=4",
+    "availability": "Open to Internships, Hackathons & Collaborations",
+    "email": "nagnilavra@gmail.com",
+    "socials": {
+      "github": "https://github.com/quantum-nil",
+      "linkedin": "https://www.linkedin.com/in/nilavra-nag-99165b378/",
+      "youtube": "https://youtube.com/@genzcartoon-nbr?si=Ga6FHF8YNIYZ0z1O"
+    },
+    "stats": [
+      { "label": "Degree & Batch", "value": "B.Tech CSE", "note": "2025–2029" },
+      { "label": "Certificates", "value": "6", "note": "Oracle, NASSCOM, ACM" },
+      { "label": "Live Web Apps", "value": "4", "note": "Hosted on Render" },
+      { "label": "Creator Channel", "value": "Genz Cartoon", "note": "Science & AI Shorts" }
+    ]
+  },
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        { "name": "Python", "level": "Primary", "context": "FastAPI, APScheduler, Security & AI Backends" },
+        { "name": "JavaScript (ES6+)", "level": "Primary", "context": "Vanilla JS, Node.js, Express, DOM & Async" },
+        { "name": "TypeScript", "level": "Advanced", "context": "Next.js, NestJS, Vite/React" },
+        { "name": "HTML5 & CSS3", "level": "Primary", "context": "Glassmorphism, Responsive Grids, Modern Web APIs" },
+        { "name": "Solidity", "level": "Familiar", "context": "Smart contract integration in CYBERNEXUS" }
+      ]
+    },
+    {
+      "group": "Backend, APIs & Data",
+      "items": [
+        { "name": "FastAPI & Uvicorn", "level": "Primary", "context": "REST APIs, OAuth 2.0, Async Services" },
+        { "name": "Node.js & Express", "level": "Primary", "context": "IMAP/SMTP Mail Engines, University Portal Proxies" },
+        { "name": "NestJS & Prisma", "level": "Advanced", "context": "Modular Monoliths & Enterprise APIs" },
+        { "name": "PostgreSQL / PostGIS & SQLite", "level": "Advanced", "context": "Relational Modeling & Geospatial Queries" },
+        { "name": "Redis & BullMQ", "level": "Intermediate", "context": "Caching, Realtime Coordination & Job Queues" }
+      ]
+    },
+    {
+      "group": "AI, Security & Automation",
+      "items": [
+        { "name": "Gemini AI Integration", "level": "Primary", "context": "Email Triage, Drafting & Schedule Planning" },
+        { "name": "Threat & Phishing Analysis", "level": "Advanced", "context": "DNS/TLS/Cert Transparency, Safe Browsing, VirusTotal" },
+        { "name": "OAuth 2.0 / OIDC & Auth", "level": "Advanced", "context": "Google SSO, scrypt Hashing, HttpOnly Sessions" },
+        { "name": "APScheduler & Cron", "level": "Advanced", "context": "Automated Daily Discovery & Inbox Monitoring" }
+      ]
+    },
+    {
+      "group": "DevOps & Creative Media",
+      "items": [
+        { "name": "Docker & Compose", "level": "Intermediate", "context": "Containerized Multi-Service Environments" },
+        { "name": "Cloud Deployment (Render)", "level": "Primary", "context": "Production Web Apps & APIs" },
+        { "name": "AI Visual Storytelling", "level": "Creator", "context": "YouTube Shorts Scripting, AI Visuals & Narration" }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "hackpulse",
+      "name": "HackPulse",
+      "tagline": "AI Hackathon Planner & Live Countdown Assistant",
+      "category": "AI & Automation",
+      "year": "2026",
+      "repoUrl": "https://github.com/quantum-nil/HackPulse",
+      "liveUrl": "https://hackpulse-tbyq.onrender.com",
+      "stack": ["Python", "FastAPI", "PostgreSQL / SQLite", "APScheduler", "Vanilla JS", "HTML / CSS", "Google OAuth 2.0"],
+      "summary": "Multi-user hackathon management, daily discovery, and AI schedule planning platform with Rose & Cream Spatial Liquid Glassmorphism UI.",
+      "highlights": [
+        "Email/Password (scrypt + salt) and Google OAuth 2.0 / OIDC sign-in with CSRF state validation and HttpOnly sessions.",
+        "Continuous 1-second live countdown timers for upcoming and live hackathons with interactive milestone modals.",
+        "APScheduler-powered daily hackathon discovery engine filtered by custom user interest keywords.",
+        "AI Monitor & Schedule Planner that detects date conflicts, flags urgent deadlines, and generates step-by-step execution plans."
+      ]
+    },
+    {
+      "id": "cybernexus",
+      "name": "CYBERNEXUS",
+      "tagline": "Explainable Website & Message Trust Intelligence",
+      "category": "Cybersecurity",
+      "year": "2026",
+      "repoUrl": "https://github.com/quantum-nil/CYBERNEXUS",
+      "liveUrl": "https://cybernexus-web.onrender.com/",
+      "stack": ["Python", "FastAPI", "TypeScript", "React / Vite", "Solidity", "SQLite / PostgreSQL", "LLM APIs"],
+      "summary": "Passive, explainable cybersecurity platform combining URL heuristics, domain intelligence, reputation APIs, and ML/LLM-assisted phishing analysis.",
+      "highlights": [
+        "Multi-layer URL & domain inspection: DNS, HTTP, TLS checks, certificate transparency, and Damerau-Levenshtein typosquatting heuristics.",
+        "Integrates Google Safe Browsing, VirusTotal, OTX, OPSWAT, URLhaus, and IP intelligence providers.",
+        "ML-assisted message risk scoring paired with configurable LLM explanations for transparent verdicts."
+      ]
+    },
+    {
+      "id": "mailmind-ai",
+      "name": "MailMind AI",
+      "tagline": "Autonomous Personal Gmail Triage & Reply Assistant",
+      "category": "AI & Automation",
+      "year": "2026",
+      "repoUrl": "https://github.com/quantum-nil/MailMind-AI",
+      "liveUrl": "https://mailmind-ai-mujt.onrender.com",
+      "stack": ["JavaScript", "Node.js", "Gemini 2.5 Flash", "IMAP / SMTP", "HTML / CSS"],
+      "summary": "Multi-user Gmail assistant that reads incoming emails, classifies intent and priority, drafts or sends threaded replies, and notifies the owner in real time.",
+      "highlights": [
+        "Encrypted IMAP/SMTP Gmail connection with in-memory session credentials and an interactive Demo Mode.",
+        "Gemini AI classification across 7 intent categories with priority scoring and extracted action items.",
+        "Two operating modes: Draft & Notify (saves directly to [Gmail]/Drafts) or Auto-Reply with proper In-Reply-To threading."
+      ]
+    },
+    {
+      "id": "attendoptima",
+      "name": "AttendOptima",
+      "tagline": "University Attendance & 75% Optimum Path Simulator",
+      "category": "Full-Stack",
+      "year": "2026",
+      "repoUrl": "https://github.com/quantum-nil/AttendOptima",
+      "liveUrl": "https://attendoptima.onrender.com",
+      "stack": ["JavaScript", "Node.js / Express", "HTML / CSS", "Exact Integer Math"],
+      "summary": "Interactive attendance intelligence app integrated with the Adamas University Student Portal (UMS) to compute exact 75% attendance paths and leave simulations.",
+      "highlights": [
+        "Live Adamas University UMS sign-in via Express proxy handling Laravel CSRF tokens and session cookies, plus Sample Demo mode.",
+        "Zero floating-point error integer cross-multiplication engine to compute minimum required classes and maximum safe skips.",
+        "Interactive 7–30 day Leave & Holiday simulator, Recovery Optimum mode, and dual Dark Glassmorphism / Light SaaS themes."
+      ]
+    },
+    {
+      "id": "carpooling",
+      "name": "Enterprise Carpooling Platform",
+      "tagline": "Geospatial Modular Monolith for Commute Coordination",
+      "category": "Enterprise",
+      "year": "2026",
+      "repoUrl": "https://github.com/quantum-nil/carpooling",
+      "liveUrl": "",
+      "stack": ["TypeScript", "Next.js", "NestJS", "PostgreSQL / PostGIS", "Redis / BullMQ", "Prisma", "Docker"],
+      "summary": "Database-backed modular monolith engineered for enterprise ride-sharing with PostGIS geospatial queries, Redis real-time coordination, and BullMQ background jobs.",
+      "highlights": [
+        "Monorepo workspace separating Next.js web client and NestJS API backed by Prisma ORM.",
+        "PostgreSQL/PostGIS authoritative spatial store paired with Redis caching and BullMQ job queues.",
+        "Full Docker Compose local stack with automated lint, typecheck, unit, and E2E test workflows."
+      ]
+    }
+  ],
+  "hackathons": [
+    {
+      "id": "hack-acm-adamas",
+      "title": "ACM Student's Chapter Hackathon",
+      "organizer": "ACM Student's Chapter, Adamas University",
+      "date": "Nov 2026",
+      "achievement": "Top 30 Finalist · Grand Finale",
+      "project": "Rapid Prototype & Problem Solving",
+      "eventUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/",
+      "summary": "Selected among the Top 30 Finalists in the Online Round (HMX-YHZC-FX8G) and competed in the Grand Finale (HMX-8C7P-F59F), earning a Certificate of Appreciation (HMX-F4SK-T8TS)."
+    },
+    {
+      "id": "hack-aki-hacks",
+      "title": "AKI HACKS x HACKTOBERFEST '26",
+      "organizer": "CalTech Circle · Kolkata, India",
+      "date": "Oct – Nov 2026",
+      "achievement": "Open Innovation Participant",
+      "project": "Open Innovation Coding Challenge",
+      "eventUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/",
+      "summary": "Competed in AKI HACKS x HACKTOBERFEST '26 on 31st October 2026 in Kolkata, building and shipping under hackathon time constraints (Credential ID: 57e7091f-cf5b-4c8a-a884-e9962f6eca17)."
+    }
+  ],
+  "certificates": [
+    {
+      "id": "oracle-ai-db",
+      "title": "Oracle AI Database Certified Foundations Associate",
+      "issuer": "Oracle",
+      "issued": "Nov 2026",
+      "expires": "Nov 2028",
+      "credentialId": "333004170OCI26DCFA",
+      "credentialUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/",
+      "notes": "Oracle Certified Foundations Associate validating core AI database & OCI foundations."
+    },
+    {
+      "id": "nasscom-gen-ai",
+      "title": "Gen AI Tools — Course Completion",
+      "issuer": "nasscom (FutureSkills Prime)",
+      "issued": "Aug 2026",
+      "expires": "",
+      "credentialId": "26220889037",
+      "credentialUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/",
+      "notes": "Completed the Gen AI Tools course under FutureSkills Prime, NASSCOM IT-ITeS Sector Skills Council."
+    },
+    {
+      "id": "acm-top30-finalist",
+      "title": "Top 30 Finalist · Online Round",
+      "issuer": "ACM Student's Chapter, Adamas University",
+      "issued": "Nov 2026",
+      "expires": "",
+      "credentialId": "HMX-YHZC-FX8G",
+      "credentialUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/",
+      "notes": "Selected among the Top 30 Finalists in the Online Round."
+    },
+    {
+      "id": "acm-grand-finale",
+      "title": "Certificate of Participation · Grand Finale",
+      "issuer": "ACM Student's Chapter, Adamas University",
+      "issued": "Nov 2026",
+      "expires": "",
+      "credentialId": "HMX-8C7P-F59F",
+      "credentialUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/",
+      "notes": "Grand Finale participant in the ACM Student's Chapter hackathon at Adamas University."
+    },
+    {
+      "id": "acm-appreciation",
+      "title": "Certificate of Appreciation · Online Round",
+      "issuer": "ACM Student's Chapter, Adamas University",
+      "issued": "Nov 2026",
+      "expires": "",
+      "credentialId": "HMX-F4SK-T8TS",
+      "credentialUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/",
+      "notes": "Recognized for contribution and performance in the Online Round."
+    },
+    {
+      "id": "aki-hacks-26",
+      "title": "AKI HACKS x HACKTOBERFEST '26",
+      "issuer": "CalTech Circle",
+      "issued": "Nov 2026",
+      "expires": "",
+      "credentialId": "57e7091f-cf5b-4c8a-a884-e9962f6eca17",
+      "credentialUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/",
+      "notes": "Participated in AKI HACKS x HACKTOBERFEST '26, an open innovation coding hackathon held on 31st October 2026 in Kolkata, India."
+    }
+  ],
+  "linkedinPosts": [
+    {
+      "id": "post-oracle-cert",
+      "title": "Earned Oracle AI Database Certified Foundations Associate",
+      "date": "Nov 2026",
+      "tag": "Certification",
+      "summary": "Completed the Oracle AI Database Certified Foundations Associate credential, strengthening my foundations in cloud databases and AI-ready data architectures.",
+      "postUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/"
+    },
+    {
+      "id": "post-aki-hacks",
+      "title": "Building at AKI HACKS x HACKTOBERFEST '26 in Kolkata",
+      "date": "Nov 2026",
+      "tag": "Hackathon",
+      "summary": "Collaborated on rapid prototyping and open innovation challenges at AKI HACKS x HACKTOBERFEST '26, turning ideas into working code under tight deadlines.",
+      "postUrl": "https://www.linkedin.com/in/nilavra-nag-99165b378/"
+    }
+  ],
+  "youtube": {
+    "channelName": "Genz Cartoon",
+    "handle": "@genzcartoon-nbr",
+    "url": "https://youtube.com/@genzcartoon-nbr?si=Ga6FHF8YNIYZ0z1O",
+    "description": "Short-form visual storytelling exploring the mysteries of our universe, AI & neural networks, human body trivia, and mind-bending 'What If' scenarios.",
+    "topics": [
+      "Space & Universe Mysteries",
+      "AI & How Neural Networks Learn",
+      "Human Body & Health Trivia",
+      "Science Discoveries & 'What If' Scenarios"
+    ],
+    "videos": [
+      {
+        "id": "yt-neural-nets",
+        "title": "How Neural Networks Actually Learn",
+        "format": "YouTube Shorts • AI",
+        "summary": "Breaking down how neural networks learn patterns using visual storytelling and simple analogies.",
+        "videoUrl": "https://youtube.com/@genzcartoon-nbr?si=Ga6FHF8YNIYZ0z1O"
+      },
+      {
+        "id": "yt-universe-edge",
+        "title": "What Happens If the Universe Has No Edge?",
+        "format": "YouTube Shorts • Space",
+        "summary": "Exploring cosmic geometry and space-time curiosities in under 60 seconds.",
+        "videoUrl": "https://youtube.com/@genzcartoon-nbr?si=Ga6FHF8YNIYZ0z1O"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "period": "2025 – 2029",
+      "title": "B.Tech in Computer Science & Engineering (CSE Core)",
+      "organization": "Adamas University",
+      "type": "Education",
+      "details": "Pursuing B.Tech CSE Core while building real-world Python, AI, and full-stack software—including AttendOptima integrated with Adamas University UMS and competing in ACM Student's Chapter hackathons."
+    },
+    {
+      "period": "2025 – 2026",
+      "title": "Full-Stack & AI Product Developer",
+      "organization": "Open Source / GitHub (@quantum-nil)",
+      "type": "Engineering",
+      "details": "Shipped 4 live web applications on Render (HackPulse, CYBERNEXUS, MailMind AI, AttendOptima) and an enterprise Next.js/NestJS/PostGIS carpooling platform."
+    },
+    {
+      "period": "Ongoing",
+      "title": "Creator & Visual Storyteller",
+      "organization": "Genz Cartoon (YouTube @genzcartoon-nbr)",
+      "type": "Content Creation",
+      "details": "Producing AI-assisted science, space, and technology Shorts that turn complex concepts into engaging bite-sized stories."
+    }
+  ]
+}

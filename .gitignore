@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/messages.jsonl
+.DS_Store
+Thumbs.db
