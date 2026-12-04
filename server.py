@@ -25,8 +25,8 @@ DATA_DIR = BASE_DIR / "data"
 PORTFOLIO_FILE = DATA_DIR / "portfolio.json"
 MESSAGES_FILE = DATA_DIR / "messages.jsonl"
 
-GITHUB_USER = "quantum-nil"
-GITHUB_CACHE_TTL_SECONDS = 600
+GITHUB_USER = os.environ.get("GITHUB_USER", "quantum-nil")
+GITHUB_CACHE_TTL_SECONDS = int(os.environ.get("GITHUB_CACHE_TTL_SECONDS", "600"))
 _github_cache: dict[str, object] = {"timestamp": 0.0, "payload": None}
 
 
@@ -274,7 +274,7 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         print(f"[{self.log_date_time_string()}] {format % args}")
 
 
-def run(host: str = "127.0.0.1", port: int = 8080) -> None:
+def run(host: str = "0.0.0.0", port: int = 8080) -> None:
     server = ThreadingHTTPServer((host, port), PortfolioHandler)
     print(f"Nilavra Portfolio server running at http://{host}:{port}")
     try:
@@ -285,5 +285,6 @@ def run(host: str = "127.0.0.1", port: int = 8080) -> None:
 
 
 if __name__ == "__main__":
+    host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", "8080"))
-    run(port=port)
+    run(host=host, port=port)
