@@ -75,6 +75,7 @@
       "year": "2026",
       "repoUrl": "https://github.com/quantum-nil/HackPulse",
       "liveUrl": "https://hackpulse-tbyq.onrender.com",
+      "previewVideo": "/assets/projects/hackpulse.mp4",
       "stack": ["Python", "FastAPI", "PostgreSQL / SQLite", "APScheduler", "Vanilla JS", "HTML / CSS", "Google OAuth 2.0"],
       "summary": "Multi-user hackathon management, daily discovery, and AI schedule planning platform with Rose & Cream Spatial Liquid Glassmorphism UI.",
       "highlights": [
@@ -92,6 +93,7 @@
       "year": "2026",
       "repoUrl": "https://github.com/quantum-nil/CYBERNEXUS",
       "liveUrl": "https://cybernexus-web.onrender.com/",
+      "previewVideo": "/assets/projects/cybernexus.mp4",
       "stack": ["Python", "FastAPI", "TypeScript", "React / Vite", "Solidity", "SQLite / PostgreSQL", "LLM APIs"],
       "summary": "Passive, explainable cybersecurity platform combining URL heuristics, domain intelligence, reputation APIs, and ML/LLM-assisted phishing analysis.",
       "highlights": [
@@ -108,6 +110,7 @@
       "year": "2026",
       "repoUrl": "https://github.com/quantum-nil/MailMind-AI",
       "liveUrl": "https://mailmind-ai-mujt.onrender.com",
+      "previewVideo": "/assets/projects/mailmind-ai.mp4",
       "stack": ["JavaScript", "Node.js", "Gemini 2.5 Flash", "IMAP / SMTP", "HTML / CSS"],
       "summary": "Multi-user Gmail assistant that reads incoming emails, classifies intent and priority, drafts or sends threaded replies, and notifies the owner in real time.",
       "highlights": [
@@ -124,6 +127,7 @@
       "year": "2026",
       "repoUrl": "https://github.com/quantum-nil/AttendOptima",
       "liveUrl": "https://attendoptima.onrender.com",
+      "previewVideo": "/assets/projects/attendoptima.mp4",
       "stack": ["JavaScript", "Node.js / Express", "HTML / CSS", "Exact Integer Math"],
       "summary": "Interactive attendance intelligence app integrated with the Adamas University Student Portal (UMS) to compute exact 75% attendance paths and leave simulations.",
       "highlights": [
@@ -140,6 +144,7 @@
       "year": "2026",
       "repoUrl": "https://github.com/quantum-nil/carpooling",
       "liveUrl": "",
+      "previewVideo": "/assets/projects/carpooling.mp4",
       "stack": ["TypeScript", "Next.js", "NestJS", "PostgreSQL / PostGIS", "Redis / BullMQ", "Prisma", "Docker"],
       "summary": "Database-backed modular monolith engineered for enterprise ride-sharing with PostGIS geospatial queries, Redis real-time coordination, and BullMQ background jobs.",
       "highlights": [

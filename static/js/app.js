@@ -105,6 +105,8 @@ const SECTION_SCHEMAS = {
       { key: "year", label: "Year", type: "text", required: true },
       { key: "repoUrl", label: "GitHub Repository URL", type: "url", required: true },
       { key: "liveUrl", label: "Live Demo URL (optional)", type: "url" },
+      { key: "previewVideo", label: "Hover Video URL or /assets/projects/...mp4 (optional)", type: "text" },
+      { key: "previewImage", label: "Fallback Preview Image URL (optional)", type: "text" },
       { key: "stackCsv", label: "Tech Stack (comma-separated)", type: "text" },
       { key: "summary", label: "Project Summary", type: "textarea", required: true },
     ],
@@ -175,6 +177,51 @@ function getRepoStars(project) {
   return repoKey && repos[repoKey] ? repos[repoKey].stars : null;
 }
 
+function getProjectPreviewUrl(project) {
+  if (project.previewImage) return project.previewImage;
+  const repoSlug = (project.repoUrl || "").split("/").filter(Boolean).pop();
+  return repoSlug ? `https://opengraph.githubassets.com/1/quantum-nil/${repoSlug}` : "";
+}
+
+function isVideoUrl(url) {
+  return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url || "");
+}
+
+function attachPreviewLayer(card, mediaUrl, altText) {
+  if (!mediaUrl) return;
+  const layer = createEl("div", "project-preview-layer");
+  layer.setAttribute("aria-hidden", "true");
+
+  if (isVideoUrl(mediaUrl)) {
+    const video = document.createElement("video");
+    video.src = mediaUrl;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    layer.append(video);
+
+    const playVideo = () => {
+      video.play().catch(() => {});
+    };
+    const pauseVideo = () => {
+      video.pause();
+    };
+    card.addEventListener("pointerenter", playVideo);
+    card.addEventListener("focusin", playVideo);
+    card.addEventListener("pointerleave", pauseVideo);
+    card.addEventListener("focusout", pauseVideo);
+  } else {
+    const img = document.createElement("img");
+    img.src = mediaUrl;
+    img.alt = altText;
+    img.loading = "lazy";
+    layer.append(img);
+  }
+
+  card.append(layer);
+}
+
 function renderProjects() {
   if (!state.portfolio) return;
   const items = state.portfolio.projects.filter(
@@ -184,6 +231,9 @@ function renderProjects() {
   els.projectsGrid.replaceChildren();
   for (const project of items) {
     const card = createEl("article", "section-card project-card");
+    const mediaUrl = project.previewVideo || getProjectPreviewUrl(project);
+    attachPreviewLayer(card, mediaUrl, `${project.name} preview`);
+
     const top = createEl("div", "project-top");
     top.append(createEl("span", "badge", project.category));
     const stars = getRepoStars(project);
@@ -239,6 +289,7 @@ function renderHackathons() {
 
   for (const hack of list) {
     const card = createEl("article", "section-card info-card");
+    attachPreviewLayer(card, hack.previewVideo || hack.previewImage, `${hack.title} preview`);
     const top = createEl("div");
     top.append(
       createEl("span", "badge", hack.achievement || "Hackathon"),
@@ -272,6 +323,7 @@ function renderCertificates() {
 
   for (const cert of certs) {
     const card = createEl("article", "section-card info-card");
+    attachPreviewLayer(card, cert.previewImage, `${cert.title} preview`);
     const top = createEl("div");
     const dateText = cert.expires ? `Issued ${cert.issued} · Expires ${cert.expires}` : `Issued ${cert.issued}`;
     top.append(
@@ -310,6 +362,7 @@ function renderLinkedinPosts() {
 
   for (const post of posts) {
     const card = createEl("article", "section-card info-card");
+    attachPreviewLayer(card, post.previewImage, `${post.title} preview`);
     const top = createEl("div");
     top.append(
       createEl("span", "badge", post.tag || "LinkedIn"),
@@ -344,6 +397,7 @@ function renderCreator(youtube) {
   els.youtubeVideosGrid.replaceChildren();
   for (const vid of youtube.videos || []) {
     const card = createEl("article", "section-card info-card");
+    attachPreviewLayer(card, vid.previewImage, `${vid.title} preview`);
     const top = createEl("div");
     top.append(
       createEl("span", "badge", vid.format || "YouTube"),
